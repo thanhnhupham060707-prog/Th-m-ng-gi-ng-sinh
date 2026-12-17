@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Chúc Mừng Giáng Sinh An Lành & Ấm Áp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #4a0609;
+      --bg-mid: #7f0d14;
+      --crimson: #b91c1c;
+      --crimson-dark: #7f1d1d;
+      --cream: #fdf8ee;
+      --gold: #eab308;
+      --gold-light: #fde047;
+      --pine: #14532d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 18%, #b91c1c 0%, #881313 52%, #4c0519 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.letter-fullscreen-open {
+      background: radial-gradient(circle at 50% 15%, #991b1b 0%, #6b0f0f 58%, #3b0509 100%);
+    }
+
+    .font-serif-festive {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient glowing orbs */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      width: 360px;
+      height: 360px;
+      top: -80px;
+      left: 8%;
+      background: rgba(253, 224, 71, 0.16);
+      animation: pulseGlow 7s ease-in-out infinite alternate;
+    }
+
+    .glow-2 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      right: 6%;
+      background: rgba(251, 146, 60, 0.15);
+      animation: pulseGlow 9s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      100% { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* Festive background decorations */
+    .festive-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      transition: opacity 0.45s ease;
+    }
+
+    body.letter-fullscreen-open .festive-bg-layer {
+      opacity: 0.25;
+    }
+
+    .festive-prop {
+      position: absolute;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .sway-slow {
+      transform-origin: bottom center;
+      animation: swaySlow 5.2s ease-in-out infinite;
+    }
+
+    .sway-reverse {
+      transform-origin: top center;
+      animation: swayReverse 4.4s ease-in-out infinite;
+    }
+
+    .float-bob {
+      animation: floatBob 4.6s ease-in-out infinite;
+    }
+
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes swayReverse {
+      0%, 100% { transform: rotate(4deg); }
+      50% { transform: rotate(-4deg); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Fairy lights string across top */
+    .fairy-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .bulb:nth-child(2n) { animation-delay: 0.6s; animation-duration: 2.8s; }
+    .bulb:nth-child(3n) { animation-delay: 1.2s; animation-duration: 2.1s; }
+    .bulb:nth-child(4n) { animation-delay: 0.3s; animation-duration: 3.1s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.88);
+      pointer-events: none;
+      z-index: 5;
+      user-select: none;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 18px) * -0.4), 106vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Idle floating for closed envelope */
+    .envelope-float {
+      animation: floatEnvelope 3.8s ease-in-out infinite;
+    }
+
+    .envelope-scene.is-open .envelope-float {
+      animation: none;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* 3D Envelope & Letter Mechanics */
+    .envelope-scene {
+      perspective: 1400px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 20;
+      transition: max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1), width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-scene.is-open {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 285px;
+      transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-wrapper {
+        height: 310px;
+      }
+    }
+
+    .envelope-scene.is-open .envelope-wrapper {
+      height: auto;
+      min-height: calc(100vh - 140px);
+    }
+
+    /* Envelope shell parts that fade and hide completely when opened */
+    .envelope-shell {
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-scene.is-open .envelope-shell,
+    .envelope-scene.envelope-hidden .envelope-shell {
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      display: none !important;
+    }
+
+    /* Back of envelope */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #991b1b 0%, #650d0d 100%);
+      border-radius: 16px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(253, 224, 71, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      z-index: 1;
+    }
+
+    .envelope-back::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(253, 224, 71, 0.4);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    /* Letter Card inside envelope -> expands into full-page letter when opened */
+    .letter-card {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 8px;
+      height: 255px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fdf6e7 100%);
+      color: #1e293b;
+      border-radius: 14px;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.28),
+        0 0 0 1px rgba(217, 119, 6, 0.22);
+      z-index: 2;
+      padding: 20px 20px 24px;
+      overflow: hidden;
+      transform: translateY(0) scale(0.97);
+      opacity: 0.94;
+      transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        min-height 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        height 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        opacity 0.5s ease 0.1s,
+        box-shadow 0.6s ease 0.2s,
+        padding 0.6s ease 0.12s,
+        border-radius 0.6s ease 0.12s;
+    }
+
+    @media (min-width: 640px) {
+      .letter-card {
+        padding: 26px 28px 28px;
+      }
+    }
+
+    .envelope-scene.is-open .letter-card {
+      position: relative;
+      left: 0;
+      right: 0;
+      bottom: auto;
+      width: 100%;
+      height: auto;
+      min-height: calc(100vh - 150px);
+      z-index: 15;
+      opacity: 1;
+      overflow: visible;
+      border-radius: 22px;
+      padding: 24px 16px 34px;
+      transform: translateY(0) scale(1);
+      box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.55),
+        0 0 0 2px rgba(253, 224, 71, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-scene.is-open .letter-card {
+        padding: 38px 44px 44px;
+        border-radius: 26px;
+      }
+    }
+
+    /* Front left, right, and bottom pockets of envelope */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fffdf7 0%, #f3e2c1 100%);
+      clip-path: polygon(0 0, 54% 52%, 0 100%);
+      box-shadow: inset -2px 0 6px rgba(127, 29, 29, 0.14);
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #faebd0 0%, #ebd4ab 100%);
+      clip-path: polygon(100% 0, 46% 52%, 100% 100%);
+      box-shadow: inset 2px 0 6px rgba(127, 29, 29, 0.14);
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fff9ec 0%, #f2dfb9 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      box-shadow: 0 -4px 12px rgba(127, 29, 29, 0.16);
+    }
+
+    .pocket-bottom::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.45), transparent 14%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+    }
+
+    /* Top 3D Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s linear 0.35s;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: linear-gradient(180deg, #fffdf8 0%, #f4e3c3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 6px 10px rgba(45, 3, 6, 0.25));
+    }
+
+    .flap-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(217, 119, 6, 0.28) 0%, transparent 25%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .flap-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      transform: rotateX(180deg);
+      background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid rgba(253, 224, 71, 0.45);
+    }
+
+    .envelope-scene.is-open .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ef4444 0%, #b91c1c 68%, #7f1d1d 100%);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.42),
+        0 0 0 3px rgba(254, 240, 138, 0.65),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-scene:not(.is-open) .envelope-trigger:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.08) rotate(6deg);
+    }
+
+    .envelope-scene.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* Decorative corner frame on letter */
+    .letter-border {
+      position: relative;
+      background: transparent;
+      border: none;
+    }
+
+    /* Typewriter cursor */
+    .typewriter-active::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: #b91c1c;
+      font-weight: 700;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Signature fade-in after typewriter finishes */
+    .signature-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .signature-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Santa clinging to the side edge of the open letter */
+    .santa-clinger {
+      position: fixed;
+      right: max(4px, calc((100vw - 960px) / 2 - 58px));
+      top: 34%;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px) rotate(4deg);
+      transition: opacity 0.5s ease 0.35s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+    }
+
+    body.letter-fullscreen-open .santa-clinger {
+      opacity: 1;
+      transform: translateX(0) rotate(-2deg);
+      animation: santaHangSwing 3.6s ease-in-out infinite 0.9s;
+    }
+
+    @media (max-width: 639px) {
+      .santa-clinger {
+        right: -6px;
+        top: 22%;
+        transform: scale(0.76) translateX(20px);
+      }
+      body.letter-fullscreen-open .santa-clinger {
+        transform: scale(0.76) translateX(0);
+      }
+    }
+
+    @keyframes santaHangSwing {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(3.5deg) translateY(6px); }
+    }
+
+    /* Reindeer pulling gift-laden sleigh glide */
+    .sleigh-glide {
+      animation: sleighFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes sleighFloat {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(6px) translateY(-4px); }
+    }
+
+    /* Toast notification */
+    .toast-banner {
+      transform: translateY(16px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen selection:bg-amber-200 selection:text-red-900">
+  <!-- Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Fairy Lights String -->
+  <svg class="fairy-wire" viewBox="0 0 1200 68" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,12 Q150,52 300,16 T600,18 T900,16 T1200,12" fill="none" stroke="rgba(253, 224, 71, 0.35)" stroke-width="2" />
+    <g>
+      <circle class="bulb" cx="75" cy="27" r="6" fill="#fde047" />
+      <circle class="bulb" cx="150" cy="34" r="6" fill="#f87171" />
+      <circle class="bulb" cx="225" cy="28" r="6" fill="#fef08a" />
+      <circle class="bulb" cx="300" cy="16" r="5" fill="#4ade80" />
+      <circle class="bulb" cx="375" cy="28" r="6" fill="#fb923c" />
+      <circle class="bulb" cx="450" cy="34" r="6" fill="#fde047" />
+      <circle class="bulb" cx="525" cy="28" r="6" fill="#f87171" />
+      <circle class="bulb" cx="600" cy="18" r="5" fill="#fef08a" />
+      <circle class="bulb" cx="675" cy="28" r="6" fill="#4ade80" />
+      <circle class="bulb" cx="750" cy="34" r="6" fill="#fde047" />
+      <circle class="bulb" cx="825" cy="28" r="6" fill="#fb923c" />
+      <circle class="bulb" cx="900" cy="16" r="5" fill="#f87171" />
+      <circle class="bulb" cx="975" cy="27" r="6" fill="#fef08a" />
+      <circle class="bulb" cx="1050" cy="34" r="6" fill="#4ade80" />
+      <circle class="bulb" cx="1125" cy="27" r="6" fill="#fde047" />
+    </g>
+  </svg>
+
+  <!-- Snowflakes Container -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Festive Red Background Decorations -->
+  <div class="festive-bg-layer" aria-hidden="true">
+    <!-- Left Christmas Tree -->
+    <svg class="festive-prop sway-slow left-[-18px] sm:left-4 bottom-2 w-28 sm:w-44" viewBox="0 0 180 230" fill="none">
+      <rect x="78" y="186" width="24" height="32" rx="4" fill="#5c2c16" />
+      <polygon points="90,14 36,96 144,96" fill="#15803d" />
+      <polygon points="90,56 26,142 154,142" fill="#166534" />
+      <polygon points="90,104 18,190 162,190" fill="#14532d" />
+      <path d="M52 84 Q90 102 128 84" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+      <path d="M40 132 Q90 154 140 132" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+      <path d="M30 178 Q90 202 150 178" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+      <circle cx="72" cy="72" r="6" fill="#ef4444" />
+      <circle cx="110" cy="116" r="7" fill="#facc15" />
+      <circle cx="62" cy="158" r="7" fill="#38bdf8" />
+      <circle cx="118" cy="166" r="6" fill="#f87171" />
+      <polygon points="90,2 95,14 108,14 97,22 101,34 90,27 79,34 83,22 72,14 85,14" fill="#fde047" />
+    </svg>
+
+    <!-- Right Christmas Tree -->
+    <svg class="festive-prop sway-slow right-[-18px] sm:right-4 bottom-2 w-28 sm:w-44" style="animation-delay: -2.1s;" viewBox="0 0 180 230" fill="none">
+      <rect x="78" y="186" width="24" height="32" rx="4" fill="#5c2c16" />
+      <polygon points="90,14 36,96 144,96" fill="#15803d" />
+      <polygon points="90,56 26,142 154,142" fill="#166534" />
+      <polygon points="90,104 18,190 162,190" fill="#14532d" />
+      <path d="M52 84 Q90 102 128 84" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+      <path d="M40 132 Q90 154 140 132" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+      <path d="M30 178 Q90 202 150 178" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+      <circle cx="106" cy="70" r="6" fill="#facc15" />
+      <circle cx="68" cy="118" r="7" fill="#ef4444" />
+      <circle cx="116" cy="156" r="7" fill="#fb923c" />
+      <circle cx="60" cy="168" r="6" fill="#f8fafc" />
+      <polygon points="90,2 95,14 108,14 97,22 101,34 90,27 79,34 83,22 72,14 85,14" fill="#fde047" />
+    </svg>
+
+    <!-- Hanging ornaments -->
+    <svg class="festive-prop sway-reverse left-[12%] top-[52px] w-10 sm:w-14 opacity-90" viewBox="0 0 60 110" fill="none">
+      <line x1="30" y1="0" x2="30" y2="48" stroke="#fde047" stroke-width="2" />
+      <rect x="23" y="46" width="14" height="8" rx="2" fill="#eab308" />
+      <circle cx="30" cy="76" r="22" fill="#dc2626" />
+      <path d="M12 76 Q30 62 48 76" stroke="#fde047" stroke-width="2.5" fill="none" />
+      <circle cx="22" cy="68" r="4" fill="rgba(255,255,255,0.45)" />
+    </svg>
+
+    <svg class="festive-prop sway-reverse right-[14%] top-[46px] w-9 sm:w-12 opacity-90" style="animation-delay: -1.4s;" viewBox="0 0 60 110" fill="none">
+      <line x1="30" y1="0" x2="30" y2="54" stroke="#fde047" stroke-width="2" />
+      <rect x="23" y="52" width="14" height="8" rx="2" fill="#eab308" />
+      <circle cx="30" cy="80" r="20" fill="#eab308" />
+      <circle cx="22" cy="72" r="4" fill="rgba(255,255,255,0.5)" />
+    </svg>
+  </div>
+
+  <!-- Clinging Santa SVG (appears when letter opens) -->
+  <div class="santa-clinger" aria-hidden="true">
+    <svg width="86" height="118" viewBox="0 0 86 118" fill="none">
+      <!-- Red body -->
+      <path d="M22 52 C20 74 28 96 48 98 C64 98 70 82 68 62 Z" fill="#dc2626" />
+      <!-- White trim -->
+      <path d="M22 92 Q45 104 68 90" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+      <!-- Belt -->
+      <path d="M24 72 Q46 78 67 70" stroke="#1e293b" stroke-width="7" />
+      <rect x="38" y="67" width="10" height="10" rx="2" fill="#facc15" />
+      <!-- Head -->
+      <circle cx="38" cy="36" r="16" fill="#fed7aa" />
+      <!-- Beard -->
+      <path d="M22 38 C20 56 32 64 46 60 C56 56 56 44 50 38 Z" fill="#ffffff" />
+      <!-- Eyes & Nose -->
+      <circle cx="32" cy="34" r="2" fill="#1e293b" />
+      <circle cx="42" cy="34" r="2" fill="#1e293b" />
+      <circle cx="37" cy="39" r="3" fill="#f87171" />
+      <!-- Santa Hat -->
+      <path d="M22 28 C26 8 54 6 62 24 C50 22 34 24 22 28 Z" fill="#dc2626" />
+      <rect x="20" y="24" width="36" height="8" rx="4" fill="#ffffff" />
+      <circle cx="63" cy="25" r="5" fill="#ffffff" />
+      <!-- Arm grabbing letter edge -->
+      <path d="M24 54 L6 46" stroke="#dc2626" stroke-width="10" stroke-linecap="round" />
+      <circle cx="6" cy="46" r="6" fill="#ffffff" />
+      <!-- Boots -->
+      <ellipse cx="34" cy="104" rx="10" ry="6" fill="#1e293b" />
+      <ellipse cx="56" cy="102" rx="10" ry="6" fill="#1e293b" />
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <header class="relative z-20 pt-14 sm:pt-16 pb-4 px-4 text-center">
+    <p class="text-amber-200/90 text-xs sm:text-sm uppercase tracking-[0.28em] font-medium mb-2">
+      ✨ Mùa Đông An Lành 2026 ✨
+    </p>
+    <h1 class="font-serif-festive text-3xl sm:text-5xl font-bold text-amber-50 drop-shadow-md">
+      Giáng Sinh An Lành &amp; Ấm Áp
+    </h1>
+    <p id="subtitle-hint" class="text-amber-100/85 text-sm sm:text-base mt-2 max-w-md mx-auto">
+      Nhấn vào phong bì đỏ hoặc dấu sáp vàng để mở bức thư chúc mừng dành riêng cho bạn.
+    </p>
+  </header>
+
+  <!-- Main Content: 3D Envelope & Full-Page Letter -->
+  <main class="relative z-20 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 pb-8">
+    <div id="envelope-scene" class="envelope-scene">
+      <div class="envelope-wrapper envelope-float">
+        <!-- Back of envelope -->
+        <div class="envelope-back envelope-shell"></div>
+
+        <!-- Letter Card -->
+        <article id="letter-card" class="letter-card" aria-live="polite">
+          <div class="letter-border p-4 sm:p-10 h-full flex flex-col justify-between max-w-3xl mx-auto">
+            <div>
+              <!-- Top festive divider -->
+              <div class="flex items-center justify-center gap-3 text-red-700 mb-3 sm:mb-4">
+                <span class="h-px w-10 sm:w-16 bg-red-700/30"></span>
+                <span class="text-xl sm:text-2xl">🎄</span>
+                <span class="font-serif-festive text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold">
+                  Merry Christmas
+                </span>
+                <span class="text-xl sm:text-2xl">🎄</span>
+                <span class="h-px w-10 sm:w-16 bg-red-700/30"></span>
+              </div>
+
+              <!-- BAV 1961 Logo -->
+              <div class="flex flex-col items-center justify-center mb-4 sm:mb-6">
+                <svg width="56" height="66" viewBox="0 0 120 142" fill="none" class="drop-shadow-sm" aria-label="Logo Học viện Ngân hàng BAV 1961">
+                  <!-- Shield -->
+                  <path d="M60 4 L112 20 L112 68 C112 104 86 126 60 138 C34 126 8 104 8 68 L8 20 Z" fill="#232a78" />
+                  <!-- BAV Text -->
+                  <text x="60" y="50" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="1.5">BAV</text>
+                  <!-- Open Book Left -->
+                  <path d="M24 62 H48 C54 62 58 66 58 72 V98 C54 94 48 92 42 92 H24 Z" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+                  <!-- 4-point orange star inside left page -->
+                  <path d="M40 69 L42.5 75.5 L49 78 L42.5 80.5 L40 87 L37.5 80.5 L31 78 L37.5 75.5 Z" fill="#f59e0b" />
+                  <!-- Open Book Right curved lines -->
+                  <path d="M62 72 C62 66 66 62 72 62 H86" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M62 82 C62 76 66 73 72 73 H82" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M62 92 C62 86 66 84 72 84 H86" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" />
+                  <!-- Orange/White accent blocks -->
+                  <rect x="89" y="59" width="9" height="6.5" rx="1" fill="#f59e0b" />
+                  <rect x="89" y="70" width="9" height="6.5" rx="1" fill="#ffffff" />
+                  <rect x="89" y="81" width="9" height="6.5" rx="1" fill="#f59e0b" />
+                  <!-- Center spine -->
+                  <path d="M60 72 V100" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                  <!-- 1961 -->
+                  <text x="60" y="121" text-anchor="middle" fill="#f59e0b" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="20" letter-spacing="1.5">1961</text>
+                </svg>
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#232a78]/85 mt-1.5">
+                  Học viện Ngân hàng • Banking Academy
+                </span>
+              </div>
+
+              <!-- Title inside letter -->
+              <h2 class="font-serif-festive text-2xl sm:text-4xl font-bold text-red-800 text-center mb-5 sm:mb-8">
+                Kính gửi PGS.TS Bùi Hữu Toàn
+              </h2>
+
+              <!-- Typewriter letter content (single unified area, multiple paragraphs) -->
+              <div
+                id="letter-body"
+                class="text-slate-700 text-sm sm:text-lg leading-relaxed sm:leading-loose space-y-5 font-normal text-left"
+              ></div>
+            </div>
+
+            <!-- Bottom Mascot, Gift Pile & Signature -->
+            <div class="mt-10 pt-6 border-t border-red-800/15 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div class="flex items-end gap-2 sm:gap-3">
+                <!-- BAV Mascot wearing a Santa Hat -->
+                <div class="float-bob" style="animation-delay: -1.2s;">
+                  <svg width="76" height="106" viewBox="0 0 96 130" fill="none" aria-label="Linh vật Học viện Ngân hàng">
+                    <!-- Shadow -->
+                    <ellipse cx="48" cy="122" rx="26" ry="5" fill="rgba(127, 29, 29, 0.14)" />
+                    <!-- Feet -->
+                    <ellipse cx="36" cy="117" rx="11" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                    <ellipse cx="60" cy="117" rx="11" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                    <!-- Legs -->
+                    <rect x="30" y="96" width="12" height="20" rx="5" fill="#fdfbf7" stroke="#cbd5e1" stroke-width="1.2" />
+                    <rect x="54" y="96" width="12" height="20" rx="5" fill="#fdfbf7" stroke="#cbd5e1" stroke-width="1.2" />
+                    <!-- Torso -->
+                    <ellipse cx="48" cy="79" rx="26" ry="27" fill="#fdfbf7" stroke="#cbd5e1" stroke-width="1.5" />
+                    <!-- Arms -->
+                    <ellipse cx="22" cy="74" rx="9" ry="12" transform="rotate(-22 22 74)" fill="#fdfbf7" stroke="#cbd5e1" stroke-width="1.4" />
+                    <ellipse cx="74" cy="74" rx="9" ry="12" transform="rotate(22 74 74)" fill="#fdfbf7" stroke="#cbd5e1" stroke-width="1.4" />
+                    <!-- Chest 4-point orange star -->
+                    <path d="M48 59 L52.5 68.5 L62 73 L52.5 77.5 L48 87 L43.5 77.5 L34 73 L43.5 68.5 Z" fill="#fb923c" />
+                    <!-- Navy & Orange belt stripes -->
+                    <rect x="24" y="88" width="22" height="5" rx="2.5" fill="#1e3a8a" />
+                    <rect x="50" y="88" width="20" height="5" rx="2.5" fill="#fbbf24" />
+                    <!-- Head -->
+                    <path d="M22 24 C22 18 30 17 48 19 C66 17 74 18 74 24 V44 C74 54 64 58 48 58 C32 58 22 54 22 44 Z" fill="#fdfbf7" stroke="#cbd5e1" stroke-width="1.5" />
+                    <!-- Side orange stripes on head -->
+                    <rect x="22" y="32" width="6" height="3" rx="1.5" fill="#fb923c" />
+                    <rect x="22" y="39" width="6" height="3" rx="1.5" fill="#fbbf24" />
+                    <rect x="68" y="32" width="6" height="3" rx="1.5" fill="#fb923c" />
+                    <rect x="68" y="39" width="6" height="3" rx="1.5" fill="#fbbf24" />
+                    <!-- Visor (Dark Blue) -->
+                    <path d="M30 28 H66 C70 28 71 32 70 39 C69 47 61 52 48 52 C35 52 27 47 26 39 C25 32 26 28 30 28 Z" fill="#173a6e" />
+                    <!-- Cute Eyes -->
+                    <path d="M38 41 V36 C38 32 45 32 45 36 V41" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M51 41 V36 C51 32 58 32 58 36 V41" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Orange visor bottom cheeks -->
+                    <path d="M32 46 Q40 52 46 50 Q44 45 32 46 Z" fill="#f97316" />
+                    <path d="M64 46 Q56 52 50 50 Q52 45 64 46 Z" fill="#f97316" />
+                    <!-- Festive Santa Hat -->
+                    <path d="M26 22 C32 4 58 3 68 18 C54 14 38 16 26 22 Z" fill="#dc2626" />
+                    <rect x="24" y="18" width="44" height="6.5" rx="3.2" fill="#ffffff" />
+                    <circle cx="70" cy="18" r="4.5" fill="#ffffff" />
+                  </svg>
+                </div>
+
+                <!-- Gift Pile -->
+                <div class="float-bob">
+                  <svg width="144" height="94" viewBox="0 0 168 110" fill="none" aria-hidden="true">
+                    <!-- Soft shadow -->
+                    <ellipse cx="84" cy="100" rx="70" ry="8" fill="rgba(127, 29, 29, 0.14)" />
+                    <!-- Back Tall Green Gift -->
+                    <rect x="64" y="20" width="46" height="76" rx="4" fill="#15803d" />
+                    <rect x="83" y="20" width="8" height="76" fill="#fde047" />
+                    <rect x="64" y="48" width="46" height="8" fill="#fde047" />
+                    <path d="M87 20 C76 6 68 12 78 20 Z" fill="#facc15" />
+                    <path d="M87 20 C98 6 106 12 96 20 Z" fill="#facc15" />
+                    <!-- Left Red Gift -->
+                    <rect x="20" y="46" width="54" height="50" rx="4" fill="#dc2626" />
+                    <rect x="16" y="42" width="62" height="11" rx="3" fill="#b91c1c" />
+                    <rect x="43" y="42" width="8" height="54" fill="#fef08a" />
+                    <path d="M47 42 C36 28 28 34 39 42 Z" fill="#fde047" />
+                    <path d="M47 42 C58 28 66 34 55 42 Z" fill="#fde047" />
+                    <!-- Right Gold/Amber Gift -->
+                    <rect x="96" y="52" width="52" height="44" rx="4" fill="#eab308" />
+                    <rect x="92" y="48" width="60" height="10" rx="3" fill="#ca8a04" />
+                    <rect x="118" y="48" width="8" height="48" fill="#dc2626" />
+                    <path d="M122 48 C111 35 104 41 114 48 Z" fill="#ef4444" />
+                    <path d="M122 48 C133 35 140 41 130 48 Z" fill="#ef4444" />
+                    <!-- Front Small Blue Gift -->
+                    <rect x="60" y="70" width="44" height="30" rx="4" fill="#0284c7" />
+                    <rect x="57" y="66" width="50" height="8" rx="2" fill="#0369a1" />
+                    <rect x="78" y="66" width="8" height="34" fill="#f8fafc" />
+                    <path d="M82 66 C74 56 68 61 76 66 Z" fill="#ffffff" />
+                    <path d="M82 66 C90 56 96 61 88 66 Z" fill="#ffffff" />
+                    <!-- Sparkles -->
+                    <circle cx="32" cy="24" r="3" fill="#fde047" />
+                    <circle cx="136" cy="28" r="2.5" fill="#fde047" />
+                    <circle cx="114" cy="14" r="2" fill="#fb923c" />
+                  </svg>
+                </div>
+              </div>
+
+              <div id="letter-signature" class="signature-reveal text-center sm:text-right">
+                <p class="font-serif-festive italic text-red-800 text-lg sm:text-xl font-semibold">
+                  Trân trọng!
+                </p>
+                <p class="text-slate-700 text-xs sm:text-sm font-medium mt-1">
+                  Đội CTV Truyền thông
+                </p>
+                <p class="text-slate-600 text-xs sm:text-sm mt-0.5">
+                  Phòng TVTS &amp; PTTH - Học viện Ngân Hàng
+                </p>
+              </div>
+            </div>
+
+            <!-- Action buttons (visible when open) -->
+            <div id="letter-actions" class="mt-6 flex flex-wrap items-center justify-center gap-3 hidden">
+              <button
+                id="copy-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-full bg-red-700 hover:bg-red-800 active:scale-95 text-amber-50 text-sm font-medium shadow-md transition flex items-center gap-2 cursor-pointer"
+              >
+                <span>📋</span> Sao chép lời chúc
+              </button>
+              <button
+                id="close-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-full bg-amber-100 hover:bg-amber-200 active:scale-95 text-red-900 border border-red-800/20 text-sm font-medium shadow-sm transition flex items-center gap-2 cursor-pointer"
+              >
+                <span>✉️</span> Gấp lại phong bì
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Front Pocket -->
+        <div class="envelope-pocket envelope-shell">
+          <div class="pocket-left"></div>
+          <div class="pocket-right"></div>
+          <div class="pocket-bottom"></div>
+        </div>
+
+        <!-- Top 3D Flap -->
+        <div class="envelope-flap envelope-shell">
+          <div class="flap-face"></div>
+          <div class="flap-back"></div>
+        </div>
+
+        <!-- Interactive Trigger & Wax Seal -->
+        <button
+          id="envelope-trigger"
+          type="button"
+          class="envelope-trigger envelope-shell absolute inset-0 z-10 w-full h-full bg-transparent cursor-pointer rounded-2xl focus:outline-none focus:ring-4 focus:ring-amber-300/60"
+          aria-label="Mở thư chúc mừng Giáng Sinh"
+        >
+          <span class="wax-seal">
+            <span class="text-2xl select-none" aria-hidden="true">❄️</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast"
+    class="toast-banner fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-amber-200 border border-amber-300/40 px-5 py-2.5 rounded-full shadow-2xl text-sm font-medium"
+    role="status"
+  >
+    Đã sao chép lời chúc Giáng Sinh!
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-20 pb-5 px-4 text-center text-amber-100/70 text-xs">
+    Chúc bạn và gia đình một mùa Giáng Sinh an lành, hạnh phúc và tràn đầy ánh sáng.
+  </footer>
+
+  <script>
+    (function () {
+      const letterParagraphs = [
+        'Kính gửi PGS.TS Bùi Hữu Toàn – người thuyền trưởng Học viện Ngân hàng.',
+        'Nhân mùa Giáng sinh an lành 2026, tập thể Đội Cộng tác viên Phòng Tư vấn Tuyển sinh & Phát triển Thương hiệu Học viện Ngân Hàng xin thân gửi tặng Thầy món quà nho nhỏ là những chiếc bánh ngọt ngào. Qua món quà nhỏ xinh này, chúng em gửi gắm niềm hy vọng Thầy sẽ luôn giữ vững ngọn lửa nhiệt huyết, tiếp tục dẫn dắt để đưa Học viện Ngân hàng ngày càng vươn xa là mái nhà tri thức vững chắc cho các thế hệ sinh viên.',
+        'Kính chúc Thầy một mùa Giáng sinh thật ấm áp, an vui, dồi dào sức khỏe và ngập tràn hạnh phúc bên gia đình, cùng đón chào một năm mới với nhiều kỷ niệm và thành tựu rực rỡ!'
+      ];
+
+      const snowContainer = document.getElementById('snow-container');
+      const envelopeScene = document.getElementById('envelope-scene');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const letterBody = document.getElementById('letter-body');
+      const letterSignature = document.getElementById('letter-signature');
+      const letterActions = document.getElementById('letter-actions');
+      const subtitleHint = document.getElementById('subtitle-hint');
+      const copyBtn = document.getElementById('copy-btn');
+      const closeBtn = document.getElementById('close-btn');
+      const toast = document.getElementById('toast');
+
+      let typewriterTimers = [];
+      let isOpen = false;
+
+      // Create falling snowflakes
+      function createSnow() {
+        const glyphs = ['❄', '❅', '❆', '•'];
+        const count = window.innerWidth < 640 ? 28 : 48;
+        snowContainer.innerHTML = '';
+
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          flake.style.left = Math.random() * 100 + 'vw';
+          flake.style.fontSize = 10 + Math.random() * 14 + 'px';
+          flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+          flake.style.setProperty('--drift', (Math.random() * 60 - 30).toFixed(1) + 'px');
+          flake.style.animationDuration = (7 + Math.random() * 10).toFixed(2) + 's';
+          flake.style.animationDelay = (-Math.random() * 15).toFixed(2) + 's';
+          snowContainer.appendChild(flake);
+        }
+      }
+
+      function clearTypewriter() {
+        typewriterTimers.forEach((id) => clearTimeout(id));
+        typewriterTimers = [];
+      }
+
+      function startTypewriter() {
+        clearTypewriter();
+        letterBody.innerHTML = '';
+        letterSignature.classList.remove('is-visible');
+
+        let pIndex = 0;
+        let cIndex = 0;
+        let currentP = null;
+
+        function typeNext() {
+          if (pIndex >= letterParagraphs.length) {
+            if (currentP) currentP.classList.remove('typewriter-active');
+            const sigTimer = setTimeout(() => {
+              letterSignature.classList.add('is-visible');
+            }, 220);
+            typewriterTimers.push(sigTimer);
+            return;
+          }
+
+          if (cIndex === 0) {
+            if (currentP) currentP.classList.remove('typewriter-active');
+            currentP = document.createElement('p');
+            currentP.className = 'typewriter-active';
+            letterBody.appendChild(currentP);
+          }
+
+          const text = letterParagraphs[pIndex];
+          currentP.textContent = text.slice(0, cIndex + 1);
+          cIndex++;
+
+          if (cIndex >= text.length) {
+            pIndex++;
+            cIndex = 0;
+            const timer = setTimeout(typeNext, 260);
+            typewriterTimers.push(timer);
+          } else {
+            const timer = setTimeout(typeNext, 22);
+            typewriterTimers.push(timer);
+          }
+        }
+
+        const initialTimer = setTimeout(typeNext, 420);
+        typewriterTimers.push(initialTimer);
+      }
+
+      function openLetter() {
+        if (isOpen) return;
+        isOpen = true;
+        envelopeScene.classList.add('is-open');
+        document.body.classList.add('letter-fullscreen-open');
+        subtitleHint.textContent = 'Chúc bạn đọc thư thật vui vẻ và ấm áp! 🎅';
+
+        const hideShellTimer = setTimeout(() => {
+          envelopeScene.classList.add('envelope-hidden');
+          letterActions.classList.remove('hidden');
+        }, 420);
+        typewriterTimers.push(hideShellTimer);
+
+        startTypewriter();
+      }
+
+      function closeLetter() {
+        if (!isOpen) return;
+        isOpen = false;
+        clearTypewriter();
+        letterSignature.classList.remove('is-visible');
+        letterActions.classList.add('hidden');
+        envelopeScene.classList.remove('envelope-hidden');
+        envelopeScene.classList.remove('is-open');
+        document.body.classList.remove('letter-fullscreen-open');
+        subtitleHint.textContent = 'Nhấn vào phong bì đỏ hoặc dấu sáp vàng để mở bức thư chúc mừng dành riêng cho bạn.';
+        letterBody.innerHTML = '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      // Safe clipboard copy using execCommand for iframe compatibility
+      function copyWish() {
+        const fullText =
+          letterParagraphs.join('\n\n') +
+          '\n\nTrân trọng!\nĐội CTV Truyền thông\nPhòng TVTS & PTTH - Học viện Ngân Hàng';
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = fullText;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Đã sao chép lời chúc Giáng Sinh! ✨');
+        } catch (err) {
+          showToast('Không thể sao chép tự động, bạn vui lòng chọn và sao chép nhé.');
+        } finally {
+          document.body.removeChild(tempTextarea);
+        }
+      }
+
+      envelopeTrigger.addEventListener('click', openLetter);
+      closeBtn.addEventListener('click', closeLetter);
+      copyBtn.addEventListener('click', copyWish);
+
+      window.addEventListener('load', createSnow);
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 0) createSnow();
+      });
+    })();
+  </script>
+</body>
+</html>
